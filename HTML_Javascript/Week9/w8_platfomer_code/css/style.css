@@ -5,8 +5,7 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background: linear-gradient(135deg, #172c3c, #29475a);
-    color: #f8f4e9;
+    background: rgb(255, 255, 255);
     font-family: Trebuchet MS, Arial, sans-serif;
     display: flex;
     justify-content: center;
@@ -20,20 +19,14 @@ body {
 }
 
 /* Text shadow on the top
-update: keep box shadow, catches the eye */
+update:got rid of the text shadow, looked too cluttered*/
 .brand {
     font-weight: 900;
     letter-spacing: 3px;
     font-size: clamp(25px, 4vw, 42px);
     color: #c483d8;
-    text-shadow: 3px 3px #5e358d
 }
 
-.subtitle {
-    margin: 5px 0 17px;
-    color: #cce4e2;
-    letter-spacing: 1px
-}
 
 /*Border around the game (Follow code from Metallica website I made in HS) */
 .game-wrap {
@@ -59,7 +52,7 @@ canvas {
     gap: 20px;
     flex-wrap: wrap;
     margin: 15px auto 8px;
-    color: #dcebe4
+    color: #b67faa
 }
 
 .instructions div {
@@ -75,7 +68,7 @@ canvas {
 
 footer {
     font-size: 13px;
-    color: #9ebbb9;
+    color: #c483d8;
     margin-top: 10px
 
     }

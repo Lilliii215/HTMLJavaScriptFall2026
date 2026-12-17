@@ -1,5 +1,6 @@
 const keys = {};
 
+//Movement
 window.addEventListener('keydown', e => {
     keys[e.key.toLowerCase()] = true;
 
