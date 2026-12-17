@@ -38,3 +38,4 @@ gameCanvas.addEventListener('pointerdown', e => {
 window.addEventListener('pointerup', () => {
     mouse.down = false;
 });
+

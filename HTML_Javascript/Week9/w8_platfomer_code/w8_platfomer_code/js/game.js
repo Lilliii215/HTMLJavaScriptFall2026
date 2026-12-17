@@ -19,7 +19,7 @@ let mode = 'menu';
 let player, camera = 0, fish, collected = 0;
 let birds, platforms, obstacles, frame = 0;
 
-let loseReason = 'A bird caught you!';
+let loseReason = 'A bird got you!';
 
 const exit = {x:1790, y:385, w:65, h:90};
 
@@ -51,7 +51,7 @@ function reset() {
     ];
 
     obstacles = [
-        {x:430,y:431,w:55,h:44},
+        {x:430,y:431,w:60,h:44},
         {x:910,y:431,w:58,h:44},
         {x:1280,y:431,w:60,h:44}
     ];
@@ -108,18 +108,17 @@ function drawMenu() {
     ctx.fillRect(120,75,660,405);
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#ffe18a';
+    ctx.fillStyle = '#c483d8';
     ctx.font = 'bold 58px Trebuchet MS';
-    ctx.fillText('CAT ON THE RUN',450,170);
+    ctx.fillText('PAWS & PLATFORMS',450,170);
 
     ctx.fillStyle = '#fff7e8';
     ctx.font = '22px Trebuchet MS';
-    ctx.fillText('A backyard fish-collecting adventure!',450,215);
+    ctx.fillText('You are a stray hungry cat. Eat the fish and go home',450,215);
 
     drawImageFit(images.cat,390,245,120,105);
 
-    ctx.font = '17px Trebuchet MS';
-    ctx.fillText('Collect all 5 fish and find the exit gate.',450,375);
+    
 
     if(button(345,405,210,55,'START GAME')) {
         start();
@@ -137,11 +136,6 @@ function drawWorld() {
     ctx.fillStyle = '#477c3d';
     ctx.fillRect(0,FLOOR,WORLD,H-FLOOR);
 
-    ctx.fillStyle = '#8b6041';
-    ctx.fillRect(0,FLOOR,WORLD,13);
-
-    ctx.fillStyle = '#b7db70';
-
     for(let x=0;x<WORLD;x+=48) {
         ctx.fillRect(x+8,FLOOR+28,18,5);
     }
@@ -151,11 +145,6 @@ function drawWorld() {
         ctx.fillStyle = '#8c5b43';
         ctx.fillRect(p.x,p.y,p.w,p.h);
 
-        ctx.fillStyle = '#e8b978';
-        ctx.fillRect(p.x,p.y,p.w,6);
-
-        ctx.fillStyle = 'rgba(255,255,255,.18)';
-        ctx.fillRect(p.x+8,p.y+8,p.w-16,3);
     });
 
     // Obstacles
@@ -168,7 +157,8 @@ function drawWorld() {
         drawImageFit(images.bush,x,FLOOR-42,58,48);
     });
 
-    // Fish collectibles
+    
+    // Fish
     fish.forEach(f => {
         if(!f.taken) {
             let bob = Math.sin(frame/12+f.x)*3;
@@ -176,7 +166,7 @@ function drawWorld() {
         }
     });
 
-    // Exit gate
+    // Exit door
     ctx.fillStyle = '#315c3e';
     ctx.fillRect(exit.x,exit.y,exit.w,exit.h);
 
@@ -189,7 +179,7 @@ function drawWorld() {
         ctx.fillRect(x,exit.y+12,6,exit.h-12);
     }
 
-    ctx.fillStyle = '#ffe08b';
+    ctx.fillStyle = '#ce80d8';
     ctx.fillRect(exit.x+exit.w-17,exit.y+52,5,6);
 
     // Birds face their flying direction
@@ -219,12 +209,10 @@ function drawWorld() {
     }
 
     ctx.restore();
-
-    ctx.restore();
 }
 
 function drawHud() {
-    ctx.fillStyle = 'rgba(18,39,48,.82)';
+    ctx.fillStyle = 'rgba(158, 53, 158, 0.82)';
     ctx.fillRect(18,16,260,55);
 
     ctx.fillStyle = '#fff4d8';
@@ -232,14 +220,12 @@ function drawHud() {
     ctx.textAlign = 'left';
     ctx.fillText(`FISH: ${collected}/5`,34,51);
 
-    ctx.fillStyle = '#ffd36b';
+    ctx.fillStyle = '#b98cbb';
     ctx.fillRect(172,32,90,13);
 
-    ctx.fillStyle = '#65c9a1';
+    ctx.fillStyle = '#c54a92';
     ctx.fillRect(172,32,90*collected/5,13);
-}
 
-function update() {
     frame++;
 
     let left = keys['a'] || keys['arrowleft'];
@@ -283,7 +269,7 @@ function update() {
         player.vy = 0;
         player.grounded = true;
     }
-
+    
     // Platform collision
     platforms.forEach(p => {
         if(
@@ -349,41 +335,35 @@ function update() {
         }
     }
 
-    // Falling off the map
-    if(mode==='playing' && player.y>H+80) {
-        loseReason = 'You fell off the backyard path!';
-        mode = 'lose';
-    }
-
-    // Win condition
-    if(mode==='playing' && hit(player,exit) && collected===5) {
-        mode = 'win';
-    }
-
-    camera = clamp(player.x-W*.36,0,WORLD-W);
 }
 
+
+
+//win display screen
+//Not sure if I like color pallete: changed it from orange to a pinkish purple
 function drawEnd(win) {
     background();
 
     ctx.fillStyle = 'rgba(15,31,43,.86)';
     ctx.fillRect(105,65,690,430);
 
-    ctx.strokeStyle = win ? '#ffd36b' : '#f28e78';
+    ctx.strokeStyle = win ? '#c483d8' : '#50135c';
     ctx.lineWidth = 5;
     ctx.strokeRect(105,65,690,430);
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = win ? '#ffe18a' : '#ff9c8d';
+    ctx.fillStyle = win ? '#c483d8' : '#c483d8';
     ctx.font = 'bold 56px Trebuchet MS';
 
-    ctx.fillText(win ? 'YOU DID IT!' : 'GAME OVER',450,155);
+    //Thank the lord I kept that code from Montvile's class example
+    //Makes it a lot easier 
+    ctx.fillText(win ? 'YOU WIN!' : 'GAME OVER',450,155);
 
     ctx.fillStyle = '#fff7e8';
     ctx.font = '23px Trebuchet MS';
 
     ctx.fillText(
-        win ? 'The cat found the way home!' : loseReason,
+        win ? 'You win! You are full and found your way home!' : loseReason,
         450,215
     );
 
@@ -417,6 +397,8 @@ function loop() {
 
     mouse.clicked = false;
 
+    // Used same code for this loop as I did for Bug game
+    // Birds move back and forth and fish hover up and down
     requestAnimationFrame(loop);
 }
 
